@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - EShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">All <span>Products</span></h2>
+
+            <!-- Filters Bar -->
+            <div class="filters-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search products..." oninput="filterProducts()">
+                </div>
+                <div class="filter-group" id="categoryFilters">
+                    <button class="filter-btn active" onclick="setCategory('All')">All</button>
+                    <button class="filter-btn" onclick="setCategory('Electronics')">Electronics</button>
+                    <button class="filter-btn" onclick="setCategory('Clothing')">Clothing</button>
+                    <button class="filter-btn" onclick="setCategory('Accessories')">Accessories</button>
+                    <button class="filter-btn" onclick="setCategory('Grocery')">Grocery</button>
+                </div>
+                <select class="sort-select" id="sortSelect" onchange="filterProducts()">
+                    <option value="default">Sort By</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                </select>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Products loaded by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EShop - Your Online Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to EShop</h1>
+            <p>Discover amazing products at unbeatable prices. Shop electronics, clothing, accessories & more!</p>
+            <a href="products.html" class="btn btn-white btn-lg">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Shop by <span>Category</span></h2>
+            <div class="categories-grid">
+                <a href="products.html?category=Electronics" class="category-card">
+                    <div class="category-icon">📱</div>
+                    <h3>Electronics</h3>
+                </a>
+                <a href="products.html?category=Clothing" class="category-card">
+                    <div class="category-icon">👕</div>
+                    <h3>Clothing</h3>
+                </a>
+                <a href="products.html?category=Accessories" class="category-card">
+                    <div class="category-icon">👜</div>
+                    <h3>Accessories</h3>
+                </a>
+                <a href="products.html?category=Grocery" class="category-card">
+                    <div class="category-icon">🛒</div>
+                    <h3>Grocery</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="section" style="background: var(--white);">
+        <div class="container">
+            <h2 class="section-title">Featured <span>Products</span></h2>
+            <div class="products-grid" id="featuredProducts">
+                <!-- Products will be loaded here by JS -->
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="products.html" class="btn btn-outline btn-lg">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="offers-section">
+        <div class="container">
+            <h2>Special Offers & Discounts</h2>
+            <p>Get up to 30% off on selected items! Free shipping on orders above Rs. 3000</p>
+            <a href="products.html" class="btn btn-white btn-lg">Grab the Deals</a>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Why Choose <span>EShop</span>?</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">🚚</div>
+                    <h3>Free Delivery</h3>
+                    <p style="color: var(--gray); margin-top: 8px; font-size: 0.9rem;">Free shipping on orders above Rs. 3000</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔒</div>
+                    <h3>Secure Payment</h3>
+                    <p style="color: var(--gray); margin-top: 8px; font-size: 0.9rem;">100% secure payment methods</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔄</div>
+                    <h3>Easy Returns</h3>
+                    <p style="color: var(--gray); margin-top: 8px; font-size: 0.9rem;">7-day return policy</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">📞</div>
+                    <h3>24/7 Support</h3>
+                    <p style="color: var(--gray); margin-top: 8px; font-size: 0.9rem;">Round the clock customer support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Load featured products
+        document.addEventListener('DOMContentLoaded', function() {
+            const products = getProducts();
+            const featured = products.slice(0, 8);
+            const container = document.getElementById('featuredProducts');
+
+            if (featured.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:var(--gray);">No products available.</p>';
+                return;
+            }
+
+            container.innerHTML = featured.map(product => `
+                <div class="product-card">
+                    <a href="product-detail.html?id=${product.id}">
+                        <img src="${product.image}" alt="${product.name}" class="product-card-img" onerror="this.src='https://via.placeholder.com/400x400?text=Product'">
+                    </a>
+                    <div class="product-card-body">
+                        <div class="product-card-category">${product.category}</div>
+                        <h3 class="product-card-title">
+                            <a href="product-detail.html?id=${product.id}">${product.name}</a>
+                        </h3>
+                        <div class="product-card-price">${formatPrice(product.price)}</div>
+                        <button class="btn btn-primary" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        });
+    </script>
+</body>
+</html>

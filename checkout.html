@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - EShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">Check<span>out</span></h2>
+
+            <!-- Checkout Form (shown when not confirmed) -->
+            <div id="checkoutForm" class="checkout-container">
+                <div class="checkout-form">
+                    <h2>Delivery Information</h2>
+                    <form id="orderForm" onsubmit="handlePlaceOrder(event)">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="e.g. 0300-1234567" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Delivery Address</label>
+                            <textarea id="address" placeholder="Enter your complete address" required></textarea>
+                        </div>
+                        <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                            <div>
+                                <label for="city">City</label>
+                                <input type="text" id="city" placeholder="City" required>
+                            </div>
+                            <div>
+                                <label for="postalCode">Postal Code</label>
+                                <input type="text" id="postalCode" placeholder="Postal Code" required>
+                            </div>
+                        </div>
+
+                        <h3 style="margin: 20px 0 15px;">Payment Method</h3>
+                        <div class="payment-methods">
+                            <div class="payment-option selected" onclick="selectPayment(this, 'cod')">
+                                <div style="font-size: 2rem; margin-bottom: 5px;">💵</div>
+                                <strong>Cash on Delivery</strong>
+                                <p style="font-size: 0.85rem; color: var(--gray);">Pay when you receive</p>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment(this, 'bank')">
+                                <div style="font-size: 2rem; margin-bottom: 5px;">🏦</div>
+                                <strong>Bank Transfer</strong>
+                                <p style="font-size: 0.85rem; color: var(--gray);">Transfer before delivery</p>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:15px;">
+                            Place Order
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Order Summary Sidebar -->
+                <div class="order-summary" id="orderSummary">
+                    <!-- Loaded by JS -->
+                </div>
+            </div>
+
+            <!-- Order Confirmation (hidden initially) -->
+            <div id="orderConfirmation" style="display:none;">
+                <!-- Shown after order placed -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

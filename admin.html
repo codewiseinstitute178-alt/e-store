@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - EShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <h3>Admin Panel</h3>
+            <a href="#" class="active" onclick="showSection('dashboard', this)">Dashboard</a>
+            <a href="#" onclick="showSection('products', this)">Products</a>
+            <a href="#" onclick="showSection('orders', this)">Orders</a>
+            <a href="#" onclick="showSection('users', this)">Users</a>
+            <a href="index.html">Back to Store</a>
+        </div>
+
+        <!-- Content Area -->
+        <div class="admin-content">
+
+            <!-- Dashboard Section -->
+            <div id="dashboardSection">
+                <h2>Dashboard</h2>
+                <div class="admin-stats" id="adminStats">
+                    <!-- Stats loaded by JS -->
+                </div>
+                <h3 style="margin-bottom: 15px;">Recent Orders</h3>
+                <div id="recentOrders">
+                    <!-- Loaded by JS -->
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="productsSection" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+                    <h2 style="margin:0;">Manage Products</h2>
+                    <button class="btn btn-primary" onclick="toggleProductForm()">+ Add Product</button>
+                </div>
+
+                <!-- Add/Edit Product Form -->
+                <div class="admin-form" id="productForm">
+                    <h3 id="productFormTitle">Add New Product</h3>
+                    <form onsubmit="handleSaveProduct(event)">
+                        <input type="hidden" id="editProductId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Product Name</label>
+                                <input type="text" id="prodName" required placeholder="Product name">
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="prodCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Clothing">Clothing</option>
+                                    <option value="Accessories">Accessories</option>
+                                    <option value="Grocery">Grocery</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Price (Rs.)</label>
+                                <input type="number" id="prodPrice" required min="1" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Stock</label>
+                                <input type="number" id="prodStock" required min="0" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Image URL</label>
+                            <input type="url" id="prodImage" placeholder="https://example.com/image.jpg">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="prodDescription" placeholder="Product description" required></textarea>
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <button type="submit" class="btn btn-success">Save Product</button>
+                            <button type="button" class="btn btn-outline" onclick="toggleProductForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Products Table -->
+                <div id="productsTable">
+                    <!-- Loaded by JS -->
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="ordersSection" style="display:none;">
+                <h2>Manage Orders</h2>
+                <div id="ordersTable">
+                    <!-- Loaded by JS -->
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="usersSection" style="display:none;">
+                <h2>Registered Users</h2>
+                <div id="usersTable">
+                    <!-- Loaded by JS -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
